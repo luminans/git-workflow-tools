@@ -1,2 +1,6 @@
 node_modules/
 tests/reports/
+
+__pycache__/
+*.pyc
+.coverage

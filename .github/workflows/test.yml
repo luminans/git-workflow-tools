@@ -8,6 +8,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install black coverage
+      - run: python tools/python-quality.py format --check tools/python-quality.py tests/test_python_quality.py
+      - run: python tools/python-quality.py test commit
+      - run: python tools/python-quality.py test submit
       - run: node tools/format-coverage.mjs commit --strict
       - run: node tests/coverage.mjs commit
       - run: node tests/coverage.mjs submit

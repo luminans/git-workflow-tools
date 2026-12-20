@@ -82,3 +82,32 @@ These instructions apply to human contributors and AI coding agents. Node.js 24 
 ## License
 
 MIT. See LICENSE.
+
+## Python testing and formatting
+
+Install the optional Python tooling in a virtual environment with
+`python -m pip install black coverage`. Python is required when using these
+commands. Run from the repository root.
+
+```sh
+python tools/python-quality.py format --check path/to/file.py
+python tools/python-quality.py format --write path/to/file.py
+python tools/python-quality.py test commit
+python tools/python-quality.py test submit
+```
+
+Formatting uses Black. Testing discovers `tests/test_*.py` with unittest
+and requires 100% Python line and branch coverage under `tools/`.
+Reports are saved to `tests/reports/<workflow>-python-tests.txt` and
+`tests/reports/<workflow>-python-coverage.txt`, including missing lines.
+Add the test command to your repository's workflow checks to enforce it.
+
+## HTML source-line checks
+
+Import `reportHtmlLines` from `tools/html-line-coverage.mjs` and call
+`reportHtmlLines(root, ["index.html"], reportDirectory)`. It returns page
+counts and failures and writes annotated source files under `html-lines/`.
+PASS and FAIL identify lines containing checked IDs or local references.
+A dash marks unassessed lines. This lightweight scanner does not measure
+browser execution or validate all HTML syntax. Browser interaction checks
+remain application-specific.
