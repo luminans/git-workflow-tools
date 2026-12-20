@@ -111,3 +111,7 @@ PASS and FAIL identify lines containing checked IDs or local references.
 A dash marks unassessed lines. This lightweight scanner does not measure
 browser execution or validate all HTML syntax. Browser interaction checks
 remain application-specific.
+
+To measure a different source directory from the project root, pass
+`--source scripts` to the test command, for example
+`python tools/python-quality.py test commit --source scripts`.

@@ -19,7 +19,7 @@ def format_files(files, write=False):
     return run_module(["black", *flags, *files]).returncode
 
 
-def test_python(workflow, root=Path.cwd()):
+def test_python(workflow, root=Path.cwd(), source="tools"):
     if workflow not in ("commit", "submit"):
         raise ValueError("Choose commit or submit.")
     reports = root / "tests" / "reports"
@@ -31,7 +31,7 @@ def test_python(workflow, root=Path.cwd()):
                 "coverage",
                 "run",
                 "--branch",
-                "--source=tools",
+                "--source=" + source,
                 "-m",
                 "unittest",
                 "discover",
@@ -75,11 +75,12 @@ def main(argv=None):
     formatter.add_argument("files", nargs="+")
     tester = commands.add_parser("test")
     tester.add_argument("workflow", choices=("commit", "submit"))
+    tester.add_argument("--source", default="tools", help="Python source directory")
     args = parser.parse_args(argv)
     try:
         if args.command == "format":
             return format_files(args.files, args.write)
-        return test_python(args.workflow)
+        return test_python(args.workflow, source=args.source)
     except (ValueError, OSError) as error:
         print(error, file=sys.stderr)
         return 1

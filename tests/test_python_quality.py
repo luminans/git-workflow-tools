@@ -55,8 +55,8 @@ class PythonQualityTests(unittest.TestCase):
         with patch.object(quality, "format_files", return_value=2):
             self.assertEqual(quality.main(["format", "--write", "a.py"]), 2)
         with patch.object(quality, "test_python", return_value=0) as run:
-            self.assertEqual(quality.main(["test", "submit"]), 0)
-            run.assert_called_once_with("submit")
+            self.assertEqual(quality.main(["test", "submit", "--source", "scripts"]), 0)
+            run.assert_called_once_with("submit", source="scripts")
         with patch.object(quality, "format_files", side_effect=OSError("failed")):
             with contextlib.redirect_stderr(io.StringIO()) as stderr:
                 self.assertEqual(quality.main(["format", "a.py"]), 1)
