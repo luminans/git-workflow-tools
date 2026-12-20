@@ -1,5 +1,5 @@
 import { git, root, requireClean, mustRun } from './git.mjs';
-import { config } from './test-selection.mjs';
+import { config } from './selection.mjs';
 import { createReport } from './report.mjs';
 
 try {
@@ -17,7 +17,8 @@ try {
         const commit = git(['rev-parse', 'HEAD'], cwd).trim();
         const report = createReport(cwd, 'submit');
         try {
-            report.run(config(cwd).fullTestCommand);
+            const settings = config(cwd);
+            report.run(settings.workflowChecks?.submit || settings.fullTestCommand);
             report.finish(commit);
         } catch (error) {
             report.finish(null, error);

@@ -1,6 +1,6 @@
 import { parseArgs } from 'node:util';
 import { git, root, requireClean, mustRun } from './git.mjs';
-import { config, selectTests } from './test-selection.mjs';
+import { config, selectTests } from './selection.mjs';
 import { createReport } from './report.mjs';
 
 try {
@@ -21,7 +21,8 @@ try {
             const report = createReport(cwd, 'commit', changed);
             try {
                 console.log('Selected tests:', selection.full ? 'full suite' : selection.tests.join(', ') || 'none');
-                if (selection.full) report.run(settings.fullTestCommand);
+                if (settings.workflowChecks?.commit) report.run(settings.workflowChecks.commit);
+                else if (selection.full) report.run(settings.fullTestCommand);
                 else if (selection.tests.length) report.run(['node', '--test', ...selection.tests]);
                 mustRun(['git', 'commit', '-m', values.message], cwd);
                 report.finish(git(['rev-parse', 'HEAD'], cwd).trim());

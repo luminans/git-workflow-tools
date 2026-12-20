@@ -39,9 +39,13 @@ Edit workflow.config.json. Commands are arrays of executable and arguments; no s
 
 Mappings select exact paths. Changed test files run directly. Unmapped non-Markdown files run the full command. Configure mappings conservatively for shared dependencies. Test paths must be accepted by Node's --test.
 
+Optional `workflowChecks.commit` and `workflowChecks.submit` command arrays override the default checks for their respective workflows. This repository uses them to enforce the coverage gate on every commit and submit.
+
 ## Reports
 
 Reports and AI repair prompts are saved separately under tests/reports/. Each workflow has a latest report and prompt. Successful checks also archive files using the commit hash. Failed checks preserve diagnostics and prevent the commit or push. A failed Git push can be retried after resolving its error.
+
+Run `node tests/coverage.mjs commit` or `node tests/coverage.mjs submit` to check either workflow independently. Each requires 100% line, function and branch coverage and saves `<workflow>-tests.txt` and `<workflow>-coverage.txt` under `tests/reports/`. Node excludes test-named files from coverage. The compatibility export `tools/test-selection.mjs` is exercised by the tests, and its implementation is covered in `tools/selection.mjs`.
 
 ## License
 

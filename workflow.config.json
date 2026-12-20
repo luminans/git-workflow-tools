@@ -3,5 +3,9 @@
     "node",
     "--test"
   ],
-  "testMappings": {}
+  "testMappings": {},
+  "workflowChecks": {
+    "commit": ["node", "tests/coverage.mjs", "commit"],
+    "submit": ["node", "tests/coverage.mjs", "submit"]
+  }
 }
