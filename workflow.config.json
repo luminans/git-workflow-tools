@@ -1,0 +1,7 @@
+{
+  "fullTestCommand": [
+    "node",
+    "--test"
+  ],
+  "testMappings": {}
+}

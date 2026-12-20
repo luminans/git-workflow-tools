@@ -1,0 +1,48 @@
+# Git Workflow Tools
+
+Dependency-free Node.js helpers for testing staged changes before committing and running the full suite before pushing. Requires Node.js 22+ and Git.
+
+## Install
+
+Copy the tools directory, workflow.config.json and the tests/reports/ entry from .gitignore into your repository. Run commands from its root. The included tests verify the helpers with temporary local Git repositories.
+
+## Commit
+
+```sh
+git add <files>
+node tools/commit.mjs -m "Describe the change"
+```
+
+Use `--all` to stage all changes first. The helper requires the working tree to match the staged snapshot, runs selected tests, and commits only on success. Unknown changes run the full suite. Markdown changes need no tests.
+
+## Submit
+
+```sh
+node tools/submit.mjs
+node tools/submit.mjs origin branch-name
+```
+
+The helper requires a clean tree, runs the full suite, and pushes HEAD to the named branch. The default remote is origin. Existing Git hooks still run.
+
+## Configure
+
+Edit workflow.config.json. Commands are arrays of executable and arguments; no shell is invoked. The literal executable `node` uses the current Node executable.
+
+```json
+{
+  "fullTestCommand": ["node", "--test"],
+  "testMappings": {
+    "src/example.js": ["tests/example.test.mjs"]
+  }
+}
+```
+
+Mappings select exact paths. Changed test files run directly. Unmapped non-Markdown files run the full command. Configure mappings conservatively for shared dependencies. Test paths must be accepted by Node's --test.
+
+## Reports
+
+Reports and AI repair prompts are saved separately under tests/reports/. Each workflow has a latest report and prompt. Successful checks also archive files using the commit hash. Failed checks preserve diagnostics and prevent the commit or push. A failed Git push can be retried after resolving its error.
+
+## License
+
+MIT. See LICENSE.
