@@ -1,10 +1,23 @@
 # Git Workflow Tools
 
-Dependency-free Node.js helpers for testing staged changes before committing and running the full suite before pushing. Requires Node.js 22+ and Git.
+Node.js helpers for testing staged changes before committing, running the full suite before pushing, and formatting JavaScript and HTML. Requires Node.js 22+, npm and Git.
 
 ## Install
 
 Copy the tools directory, workflow.config.json and the tests/reports/ entry from .gitignore into your repository. Run commands from its root. The included tests verify the helpers with temporary local Git repositories.
+
+For formatting and this repository's tests, also copy package.json and package-lock.json and run `npm ci`. Prettier is pinned in the lockfile.
+
+## Format JavaScript and HTML
+
+```sh
+node tools/format.mjs js --check src/example.js
+node tools/format.mjs html --write index.html
+```
+
+Pass explicit file paths. JavaScript accepts .js, .mjs and .cjs, and HTML accepts .html and .htm. Check is the default and exits with status 1 when formatting differs. Write updates the named files after all files have parsed successfully. Formatting uses Prettier's default options with the corresponding parser.
+
+Formatting is opt-in. To enforce it in a workflow, add a check command to your project's test command or workflow check script.
 
 ## Commit
 
