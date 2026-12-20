@@ -47,6 +47,17 @@ Reports and AI repair prompts are saved separately under tests/reports/. Each wo
 
 Run `node tests/coverage.mjs commit` or `node tests/coverage.mjs submit` to check either workflow independently. Each requires 100% line, function and branch coverage and saves `<workflow>-tests.txt` and `<workflow>-coverage.txt` under `tests/reports/`. Node excludes test-named files from coverage. The compatibility export `tools/test-selection.mjs` is exercised by the tests, and its implementation is covered in `tools/selection.mjs`.
 
+## Coverage rules for collaborators and AI agents
+
+- Require 100% line, function and branch coverage for every measured tool module. Both commit and submit must pass their coverage gates.
+- Add meaningful assertions for normal behavior, errors and edge cases. Inspect the test and coverage reports in `tests/reports/` when a gate fails.
+- Do not weaken assertions, lower thresholds, exclude reachable code or add tests that only execute code without checking behavior.
+- Remove genuinely unreachable code only after verifying that removal preserves behavior. Explain the finding in the change.
+- After changes, run both `node tests/coverage.mjs commit` and `node tests/coverage.mjs submit` from the repository root. Fix failures and repeat until both gates pass.
+- Before committing or pushing, use the workflow helpers and confirm the corresponding report says `Gate: PASS`. If a gate cannot pass, report the exact remaining locations and reason.
+
+These instructions apply to human contributors and AI coding agents. Node.js 24 is used for the coverage gate in CI.
+
 ## License
 
 MIT. See LICENSE.
