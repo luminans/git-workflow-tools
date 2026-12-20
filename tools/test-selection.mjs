@@ -1,1 +1,1 @@
-export { config, selectTests } from './selection.mjs';
+export { config, selectTests } from "./selection.mjs";

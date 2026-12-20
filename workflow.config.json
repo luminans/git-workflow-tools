@@ -4,6 +4,10 @@
     "--test"
   ],
   "testMappings": {},
+  "formatCoverage": {
+    "exclude": ["vendor"],
+    "strict": true
+  },
   "workflowChecks": {
     "commit": ["node", "tests/coverage.mjs", "commit"],
     "submit": ["node", "tests/coverage.mjs", "submit"]

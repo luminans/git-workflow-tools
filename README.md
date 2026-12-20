@@ -1,12 +1,12 @@
 # Git Workflow Tools
 
-Node.js helpers for testing staged changes before committing, running the full suite before pushing, and formatting JavaScript and HTML. Requires Node.js 22+, npm and Git.
+Node.js helpers for testing staged changes before committing, running the full suite before pushing, and formatting JavaScript and HTML. Requires Node.js 22+ and Git.
 
 ## Install
 
-Copy the tools directory, workflow.config.json and the tests/reports/ entry from .gitignore into your repository. Run commands from its root. The included tests verify the helpers with temporary local Git repositories.
+Copy the tools and vendor directories, workflow.config.json and the tests/reports/ entry from .gitignore into your repository. Run commands from its root. The included tests verify the helpers with temporary local Git repositories.
 
-For formatting and this repository's tests, also copy package.json and package-lock.json and run `npm ci`. Prettier is pinned in the lockfile.
+The required Prettier 3.6.2 standalone files and plugins are included in vendor/prettier with their MIT license. No package installation or network access is needed.
 
 ## Format JavaScript and HTML
 
@@ -15,9 +15,17 @@ node tools/format.mjs js --check src/example.js
 node tools/format.mjs html --write index.html
 ```
 
-Pass explicit file paths. JavaScript accepts .js, .mjs and .cjs, and HTML accepts .html and .htm. Check is the default and exits with status 1 when formatting differs. Write updates the named files after all files have parsed successfully. Formatting uses Prettier's default options with the corresponding parser.
+Pass explicit file paths. JavaScript accepts .js, .mjs and .cjs, and HTML accepts .html and .htm. Check is the default and exits with status 1 when formatting differs. Write updates the named files after all files have parsed successfully. Formatting uses Prettier's default options with the corresponding parser and preserves the detected line endings.
 
-Formatting is opt-in. To enforce it in a workflow, add a check command to your project's test command or workflow check script.
+Formatting is required by this repository's commit and submit checks.
+
+## Formatting coverage
+
+Run `node tools/format-coverage.mjs commit` or `node tools/format-coverage.mjs submit` from the repository root. The report measures the percentage of tracked files already formatted by Prettier, separately for JavaScript and HTML. Files with parse or read errors appear in the diagnostics and count as unformatted. A language with no tracked files shows N/A.
+
+Reports and repair prompts are written to `tests/reports/<workflow>-format-coverage.md` and `tests/reports/<workflow>-format-ai-agent-prompt.txt`. Use `--strict` to return a failing exit code when any file needs attention.
+
+The commit and submit helpers enforce formatting when `"formatCoverage": { "exclude": ["vendor"], "strict": true }` is configured. Exclusions are repository-relative paths or directory prefixes. Reports do not modify source files.
 
 ## Commit
 
